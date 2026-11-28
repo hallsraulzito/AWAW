@@ -4,7 +4,7 @@ import Avatar from "./Avatar"
 import type { UserProfile } from "@/hooks/useAuth"
 
 const ITENS = [
-  { to: "/feed", rotulo: "Início", Icone: Home },
+  { to: "/", rotulo: "Início", Icone: Home },
   { to: "/artists", rotulo: "Artistas", Icone: Palette },
   { to: "/marketplace", rotulo: "Marketplace", Icone: ShoppingBag },
   { to: "/companies", rotulo: "Empresas", Icone: Building2 },
