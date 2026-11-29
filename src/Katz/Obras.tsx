@@ -20,8 +20,6 @@ function Obra({ titulo, imagem, alt, descricao }: ObraProps) {
         <div className="obra-layout">
           <div className="obra-imagem-container">
             <img src={imagem} alt={alt} className="obra-image" />
-
-            
           </div>
 
           <div className="obra-info">
@@ -32,8 +30,6 @@ function Obra({ titulo, imagem, alt, descricao }: ObraProps) {
             </div>
 
             <div className="buttons-container">
-              
-
               <a href="/katz" className="btn-back">
                 Voltar à artista
               </a>

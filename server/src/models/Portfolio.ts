@@ -17,6 +17,7 @@ const trabalhoSchema = new Schema(
     dataPublicacao: Date,
     // "publicado" por padrão para facilitar testes
     status: { type: String, enum: ["rascunho", "publicado", "arquivado"], default: "publicado" },
+    preco: Number,
   },
   { timestamps: { createdAt: "dataCriacao", updatedAt: "atualizadoEm" } }
 );
@@ -25,8 +26,8 @@ const portfolioSchema = new Schema(
   {
     // id_artista (FK) => referência ao _id do usuário artista
     artista: { type: Schema.Types.ObjectId, ref: "User", required: true, index: true },
-    titulo: { type: String, required: true },
-    descricao: String,
+    titulo: { type: String, required: true, default: "Meu Portfólio" },
+    descricao: String, 
     trabalhos: [trabalhoSchema],
   },
   { timestamps: { createdAt: "dataCriacao", updatedAt: "dataAtualizacao" } }

@@ -26,6 +26,7 @@ const artistaSchema = new Schema(
     cidade: String,
     estado: String,
     fotoPerfil: String, // URL da imagem
+    website: String,
     categoriaArtistica: String,
     valorHora: Number,
     disponibilidade: {

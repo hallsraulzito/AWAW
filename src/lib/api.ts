@@ -1,6 +1,4 @@
-
 // Funções de apoio para conversar com o backend (server/) e guardar o login.
-
 const CHAVE_TOKEN = "awaw_token"
 const CHAVE_USUARIO = "awaw_user"
 

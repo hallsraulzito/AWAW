@@ -37,8 +37,8 @@ export const obras = {
   },
 
   obra5: {
-    titulo: "",
-    imagem: "/img/Katz/obra 2.jpeg",
+    titulo: "Punk Flora",
+    imagem: "/img/Katz/obra 5.jpeg",
     alt: "Obra 5",
     descricao: "",
     preco: "R$ 5.000,00",
@@ -46,22 +46,22 @@ export const obras = {
 
   obra6: {
     titulo: "Lost Heaven",
-    imagem: "/img/Katz/obra 3.jpeg",
+    imagem: "/img/Katz/obra 6.jpeg",
     alt: "Obra 6",
     descricao: "",
     preco: "R$ 6.500,00",
   },
   obra7: {
-    titulo: "",
-    imagem: "/img/Katz/obra 4.jpeg",
+    titulo: "Rubra",
+    imagem: "/img/Katz/obra 7.jpeg",
     alt: "Obra 7",
     descricao: "",
     preco: "R$ 7.500,00",
   },
 
   obra8: {
-    titulo: "",
-    imagem: "/img/Katz/obra 2.jpeg",
+    titulo: "Sparkless ",
+    imagem: "/img/Katz/obra 8.jpeg",
     alt: "Obra 8",
     descricao: "",
     preco: "R$ 8.500,00",
@@ -69,22 +69,22 @@ export const obras = {
 
   obra9: {
     titulo: "Vivi Aurum",
-    imagem: "/img/Katz/obra 3.jpeg",
+    imagem: "/img/Katz/obra 9.jpeg",
     alt: "Obra 9",
     descricao: "",
     preco: "R$ 9.000,00",
   },
   obra10: {
-    titulo: "",
-    imagem: "/img/Katz/obra 1.jpeg",
+    titulo: "Point of View",
+    imagem: "/img/Katz/obra 10.jpeg",
     alt: "Obra 10",
     descricao: "",
     preco: "R$ 10.000,00",
   },
 
   obra11: {
-    titulo: "",
-    imagem: "/img/Katz/obra 2.jpeg",
+    titulo: "Bloodline",
+    imagem: "/img/Katz/obra 11.jpeg",
     alt: "Obra 11",
     descricao: "",
     preco: "R$ 11.000,00",
@@ -92,7 +92,7 @@ export const obras = {
 
   obra12: {
     titulo: "Gloow",
-    imagem: "/img/Katz/obra 3.jpeg",
+    imagem: "/img/Katz/obra 12.jpeg",
     alt: "Obra 12",
     descricao: "",
     preco: "R$ 12.000,00",

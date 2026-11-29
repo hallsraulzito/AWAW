@@ -32,7 +32,7 @@ const obras: Obra[] = [
   },
   {
     id: 5,
-    titulo: "Obra 5",
+    titulo: "Punk Flora",
     preco: "R$ 3.000,00",
   },
   {
@@ -42,12 +42,12 @@ const obras: Obra[] = [
   },
   {
     id: 7,
-    titulo: "Obra 7",
+    titulo: "Rubra",
     preco: "R$ 4.000,00",
   },
   {
     id: 8,
-    titulo: "Obra 8",
+    titulo: "Sparkless",
     preco: "R$ 4.500,00",
   },
   {
@@ -57,12 +57,12 @@ const obras: Obra[] = [
   },
   {
     id: 10,
-    titulo: "Obra 10",
+    titulo: "Point of View",
     preco: "R$ 5.500,00",
   },
   {
     id: 11,
-    titulo: "Obra 11",
+    titulo: "Bloodline",
     preco: "R$ 6.000,00",
   },
   {
