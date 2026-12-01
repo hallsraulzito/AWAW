@@ -36,20 +36,14 @@ function Navbar() {
             <Link to="/feed" className="text-neutral-700 hover:text-purple-600 font-medium text-sm transition-colors">
               Comunidade
             </Link>
-            <Link to="/companies" className="text-neutral-700 hover:text-purple-600 font-medium text-sm transition-colors">
-              Empresas
-            </Link>
-            <Link to="/social-projects" className="text-neutral-700 hover:text-purple-600 font-medium text-sm transition-colors">
-              Projetos Sociais
-            </Link>
-            <Link to="/about" className="text-neutral-700 hover:text-purple-600 font-medium text-sm transition-colors">
-              Sobre Nós
-            </Link>
             {isAuthenticated && (
               <Link to="/contratacoes" className="text-neutral-700 hover:text-purple-600 font-medium text-sm transition-colors">
                 Contratações
               </Link>
             )}
+            <Link to="/about" className="text-neutral-700 hover:text-purple-600 font-medium text-sm transition-colors">
+              Sobre Nós
+            </Link>
           </div>
 
           {/* CTA Button */}
