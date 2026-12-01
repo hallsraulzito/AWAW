@@ -86,7 +86,7 @@
 
 .katz-btn-primario {
   background: var(--roxo);
-  color: var(--branco);
+  color: #ffffff;
   border: 2px solid var(--roxo);
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
@@ -405,7 +405,7 @@
 
 .katz-link-obra:hover {
   background: var(--roxo);
-  color: var(--branco);
+  color: #ffffff;
 }
 
 
@@ -625,14 +625,14 @@
 
 .katz-page .btn-back {
   background-color: var(--roxo-texto);
-  color: var(--branco);
+  color: #ffffff;
 
   border: none;
 }
 
 .katz-page .btn-artista {
   background-color: var(--roxo-texto);
-  color: var(--branco);
+  color: #ffffff;
 
   border: none;
 }

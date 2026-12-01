@@ -18,6 +18,10 @@ import Login from "@/pages/Login";
 import { rotasMarketplace } from "@/marketplace/rotas";
 import Perfil from "@/pages/Perfil";
 import ArtistaPublico from "@/pages/ArtistaPublico";
+import PublicArtist from "@/pages/PublicArtist";
+import Contratar from "@/pages/Contratar";
+import Contratacoes from "@/pages/Contratacoes";
+import ContratacaoDetalhe from "@/pages/ContratacaoDetalhe";
 
 function ObraKatz() {
   const { obraId } = useParams();
@@ -49,6 +53,11 @@ export const routes: RouteObject[] = [
   { path: "/login", element: <Login /> },
   { path: "/perfil", element: <Perfil /> },
   { path: "/artista/:slug", element: <ArtistaPublico /> },
+  // Rotas do fluxo de contratação (mantidas em paralelo às rotas públicas atuais).
+  { path: "/artist/:id", element: <PublicArtist /> },
+  { path: "/artist/:id/contratar", element: <Contratar /> },
+  { path: "/contratacoes", element: <Contratacoes /> },
+  { path: "/contratacoes/:id", element: <ContratacaoDetalhe /> },
   { path: "/feed", element: <Feed /> },
 
   // Marketplace geral (/marketplace) e o de cada artista (/katz/marketplace, /mazz/marketplace...)

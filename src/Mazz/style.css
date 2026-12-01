@@ -84,7 +84,7 @@
 
 .mazz-btn-primario {
   background: var(--roxo);
-  color: var(--branco);
+  color: #ffffff;
   border: 2px solid var(--roxo);
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
@@ -391,7 +391,7 @@
 
 .mazz-link-obra:hover {
   background: var(--roxo);
-  color: var(--branco);
+  color: #ffffff;
 }
 
 /* =========================
@@ -603,14 +603,14 @@
 
 .mazz-page .btn-back {
   background-color: var(--roxo-texto);
-  color: var(--branco);
+  color: #ffffff;
 
   border: none;
 }
 
 .mazz-page .btn-artista {
   background-color: var(--roxo-texto);
-  color: var(--branco);
+  color: #ffffff;
 
   border: none;
 }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { Link, Navigate, useParams } from "react-router-dom"
-import { Loader2, MapPin, ShoppingBag } from "lucide-react"
+import { Briefcase, Loader2, MapPin, ShoppingBag } from "lucide-react"
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
 import Avatar from "@/components/feed/Avatar"
@@ -153,6 +153,11 @@ export default function ArtistaPublico() {
               ) : (
                 <Link to="/login" className="rounded-full bg-purple-600 px-6 py-2.5 text-sm font-bold text-white hover:bg-purple-700">
                   Entrar para seguir
+                </Link>
+              )}
+              {!artista.souEu && (
+                <Link to={`/artist/${artista.id}/contratar`} className="flex items-center gap-2 rounded-full bg-purple-600 px-6 py-2.5 text-sm font-bold text-white hover:bg-purple-700">
+                  <Briefcase className="h-4 w-4" /> Contratar artista
                 </Link>
               )}
               <Link to={meuMarketplace} className="flex items-center gap-2 rounded-full border border-neutral-300 bg-white px-6 py-2.5 text-sm font-bold hover:bg-neutral-50">

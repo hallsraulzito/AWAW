@@ -4,6 +4,7 @@ import { Menu, X, UserPlus } from "lucide-react"
 import { useAuth } from "@/hooks/useAuth"
 import Avatar from "@/components/feed/Avatar"
 import TagConta, { tipoDoRole } from "@/components/TagConta"
+import ThemeToggle from "@/components/ThemeToggle"
 
 function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -44,10 +45,16 @@ function Navbar() {
             <Link to="/about" className="text-neutral-700 hover:text-purple-600 font-medium text-sm transition-colors">
               Sobre Nós
             </Link>
+            {isAuthenticated && (
+              <Link to="/contratacoes" className="text-neutral-700 hover:text-purple-600 font-medium text-sm transition-colors">
+                Contratações
+              </Link>
+            )}
           </div>
 
           {/* CTA Button */}
           <div className="hidden md:flex items-center gap-3">
+            <ThemeToggle className="h-10 w-10 rounded-full text-neutral-700 hover:bg-neutral-100" />
             {!isAuthenticated && (
               <Link to="/login" className="text-sm font-semibold text-neutral-700 hover:text-purple-600 transition-colors px-2">
                 Entrar
@@ -84,17 +91,21 @@ function Navbar() {
             )}
           </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-xl text-neutral-700 hover:bg-neutral-100 transition-colors"
-          >
-            {mobileMenuOpen ? (
-              <X className="w-6 h-6" />
-            ) : (
-              <Menu className="w-6 h-6" />
-            )}
-          </button>
+          {/* Mobile: tema + botão do menu */}
+          <div className="md:hidden flex items-center gap-1">
+            <ThemeToggle className="h-10 w-10 rounded-xl text-neutral-700 hover:bg-neutral-100" />
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
+              className="p-2 rounded-xl text-neutral-700 hover:bg-neutral-100 transition-colors"
+            >
+              {mobileMenuOpen ? (
+                <X className="w-6 h-6" />
+              ) : (
+                <Menu className="w-6 h-6" />
+              )}
+            </button>
+          </div>
         </div>
       </div>
 
