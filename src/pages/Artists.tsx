@@ -20,32 +20,13 @@ interface Artist {
 
 // Artistas com página própria. Para adicionar um artista fixo novo, inclua aqui.
 // (Os artistas que se cadastram na plataforma aparecem sozinhos, abaixo dos fixos.)
-const FIXED_ARTISTS: Artist[] = [
-  {
-    id: "katz",
-    name: "Katz",
-    category: "Desenho & Ilustração",
-    image: "/img/Katz/Retrato Kat(teste).jpeg",
-    description:
-      "Artista que transforma moda, arte e criatividade em traços, formas e ideias, dando vida a inspirações através de desenhos, croquis e projetos visuais.",
-    portfolio: "Desenhista de moda",
-    location: "Peruibe-SP, Brasil",
-    profileUrl: "/katz",
-    marketplaceUrl: "/katz/marketplace",
-  },
-  {
-    id: "mazz",
-    name: "Mazz",
-    category: "Música & Composição",
-    image: "/img/Mazz/Retrato Mazz.jpg",
-    description:
-      "Artista com várias composições envolvendo poemas e músicas, abordando temas como amor, desilusão, superação e reflexões internas.",
-    portfolio: "Músico com obras a serem gravadas em breve",
-    location: "Peruibe-SP, Brasil",
-    profileUrl: "/mazz",
-    marketplaceUrl: "/mazz/marketplace",
-  },
-];
+const FIXED_ARTISTS: Artist[] = [];
+
+// Perfis cadastrados que NÃO devem aparecer na lista (comparados pelo nome, sem acento/símbolos).
+// Para esconder outro perfil, acrescente o nome aqui. Para apagar de vez, exclua o usuário no banco.
+const PERFIS_OCULTOS = ["rafaeldangelo"];
+const normalizar = (t: string) =>
+  t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
 
 // Formato que a API (GET /api/artistas) devolve
 interface ArtistApi {
@@ -91,7 +72,10 @@ export default function Artists() {
       .then((r) => {
         if (!alive) return;
         const fixedSlugs = new Set(FIXED_ARTISTS.map((f) => f.id));
-        setRegistered(r.artistas.filter((a) => !fixedSlugs.has(a.slug)).map(fromApi));
+        setRegistered(r.artistas
+            .filter((a) => !fixedSlugs.has(a.slug))
+            .filter((a) => !PERFIS_OCULTOS.includes(normalizar(a.nome)))
+            .map(fromApi));
       })
       .catch(() => undefined); // sem API, mostra só os artistas fixos
     return () => {
@@ -157,7 +141,7 @@ export default function Artists() {
                       src={artist.image}
                       alt={artist.name}
                       className={`w-full h-full object-cover ${
-                        artist.id === "mazz" ? "object-[center_30%]" : "object-top"
+                        "object-center"
                       } group-hover:scale-105 transition-transform duration-500`}
                     />
                   ) : (

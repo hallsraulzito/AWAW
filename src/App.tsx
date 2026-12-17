@@ -1,17 +1,12 @@
 
 import type { RouteObject } from "react-router-dom";
-import { useRoutes, useParams } from "react-router-dom";
+import { useRoutes } from "react-router-dom";
 
 import Home from "@/pages/Home";
 import Artists from "@/pages/Artists";
 import About from "@/pages/About";
 import SignUp from "@/pages/SingUp";
 
-import Katz from "./Katz/Katz.tsx";
-import Obra from "./Katz/Obras.tsx";
-import { obras } from "./Katz/Obras.ts";
-
-import Mazz from "./Mazz/Mazz.tsx";
 import Feed from "@/pages/Feed";
 import Login from "@/pages/Login";
 import { rotasMarketplace } from "@/marketplace/rotas";
@@ -21,25 +16,6 @@ import PublicArtist from "@/pages/PublicArtist";
 import Contratar from "@/pages/Contratar";
 import Contratacoes from "@/pages/Contratacoes";
 import ContratacaoDetalhe from "@/pages/ContratacaoDetalhe";
-
-function ObraKatz() {
-  const { obraId } = useParams();
-
-  const obra = obras[obraId as keyof typeof obras];
-
-  if (!obra) {
-    return <h1>Obra não encontrada</h1>;
-  }
-
-  return (
-    <Obra
-      titulo={obra.titulo}
-      imagem={obra.imagem}
-      alt={obra.alt}
-      descricao={obra.descricao}
-    />
-  );
-}
 
 // Used in @/prerender.tsx
 export const routes: RouteObject[] = [
@@ -60,10 +36,7 @@ export const routes: RouteObject[] = [
   // Marketplace geral e marketplaces individuais.
   ...rotasMarketplace,
 
-  { path: "/katz", element: <Katz /> },
-  { path: "/katz/:obraId", element: <ObraKatz /> },
 
-  { path: "/mazz", element: <Mazz /> },
 ];
 
 function App() {

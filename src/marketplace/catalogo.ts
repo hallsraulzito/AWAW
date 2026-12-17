@@ -13,7 +13,6 @@
     /artista/<slug>/marketplace           marketplace de um artista cadastrado
     /marketplace/<id-da-obra>             página da obra
 */
-import { obras as obrasKatz } from "@/Katz/Obras.ts";
 import { api } from "@/lib/api";
 
 export interface ArtistaMkt {
@@ -57,60 +56,9 @@ export interface Filtros {
 // ---------------------------------------------------------------------
 // 1) ARTISTAS E OBRAS FIXAS
 // ---------------------------------------------------------------------
-export const ARTISTAS_FIXOS: ArtistaMkt[] = [
-  {
-    slug: "katz",
-    nome: "Katz",
-    funcao: "Artista visual",
-    categoria: "Desenho & Ilustração",
-    cidade: "Peruíbe-SP",
-    foto: "/img/Katz/Retrato Kat (2).jpeg",
-    bio: "Artista que transforma moda, arte e criatividade em traços, formas e ideias, dando vida a inspirações através de desenhos, croquis e projetos visuais.",
-    perfil: "/katz",
-    fixo: true,
-  },
-  {
-    slug: "mazz",
-    nome: "Mazz",
-    funcao: "Cantor & Compositor",
-    categoria: "Música & Composição",
-    cidade: "Peruíbe-SP",
-    foto: "/img/Mazz/Retrato Mazz.jpg",
-    bio: "Artista com várias composições envolvendo poemas e músicas, abordando temas como amor, desilusão, superação e reflexões internas.",
-    perfil: "/mazz",
-    fixo: true,
-  },
-];
+export const ARTISTAS_FIXOS: ArtistaMkt[] = [];
 
-// "R$ 5.500,00" -> 5500
-function precoParaNumero(texto: string): number {
-  const n = Number(texto.replace(/[^\d,]/g, "").replace(",", "."));
-  return Number.isFinite(n) ? n : 0;
-}
-
-// Katz: montado a partir de src/Katz/Obras.ts (a mesma fonte da página de cada obra).
-// Para mudar título, descrição ou preço de uma obra, edite lá.
-const produtosKatz: ProdutoMkt[] = Object.entries(obrasKatz).map(([chave, obra]) => {
-  const numero = Number(chave.replace("obra", ""));
-  return {
-    id: `katz-${chave}`,
-    artista: "katz",
-    titulo: obra.titulo || `Obra ${numero}`,
-    descricao:
-      obra.descricao ||
-      "Obra autoral de Katz. Fale com a artista para saber técnica, dimensões e disponibilidade.",
-    preco: precoParaNumero(obra.preco),
-    imagem: `/img/Katz/obra ${numero}.jpeg`,
-    categoria: "Desenho & Ilustração",
-  };
-});
-
-// Mazz: ainda não tem obras à venda cadastradas. Quando tiver, adicione aqui, por exemplo:
-//   { id: "mazz-1", artista: "mazz", titulo: "Nome da composição", descricao: "...",
-//     preco: 150, imagem: "/img/Mazz/capa-1.jpg", categoria: "Música & Composição" },
-const produtosMazz: ProdutoMkt[] = [];
-
-export const PRODUTOS_FIXOS: ProdutoMkt[] = [...produtosKatz, ...produtosMazz];
+export const PRODUTOS_FIXOS: ProdutoMkt[] = [];
 
 export const CATALOGO_FIXO: Catalogo = { artistas: ARTISTAS_FIXOS, produtos: PRODUTOS_FIXOS };
 
